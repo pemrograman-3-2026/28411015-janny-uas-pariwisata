@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 export default function Sidebar() {
   const pathname = usePathname();
+  const router = useRouter();
 
   const menus = [
     {
@@ -56,12 +57,15 @@ export default function Sidebar() {
 
         <hr />
 
-        <Link
-          href="/login"
+        <button
           className="btn btn-danger w-100"
+          onClick={() => {
+            localStorage.removeItem("user");
+            router.push("/");
+          }}
         >
           Logout
-        </Link>
+        </button>
       </div>
     </div>
   );

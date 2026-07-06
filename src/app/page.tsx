@@ -22,13 +22,11 @@ export default function LoginPage() {
         password,
       });
 
-      // Simpan data user ke localStorage
       localStorage.setItem("user", JSON.stringify(res.data.data));
 
       showToast(res.data.message, "success");
 
-      // Redirect ke halaman admin
-      router.push("/admin");
+      router.push("/dashboard");
     } catch (error: any) {
       showToast(
         error.response?.data?.message || "Login gagal",
